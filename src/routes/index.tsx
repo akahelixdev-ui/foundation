@@ -192,70 +192,52 @@ function Index() {
         <div className="max-w-2xl">
           <p className="eyebrow">The Siblings</p>
           <h2 className="mt-3 text-4xl md:text-5xl font-display">
-            Amma's children, carrying the promise forward.
+            Carrying Amma's promise forward.
           </h2>
           <p className="mt-4 text-lg text-muted-foreground leading-relaxed">
-            She cut old notebooks and stitched them together by hand so we could learn. Today, the three of us run this foundation together to make sure village children have that same chance.
+            Halima's three children — one brother and two sisters — grew up watching her cut and re-stitch notebooks so they could learn. Today, they run the foundation together on the ground.
           </p>
         </div>
 
-        <div className="mt-14 grid gap-8 md:grid-cols-3">
+        <div className="mt-16 grid gap-12 sm:grid-cols-2 md:grid-cols-3">
           {siblings.map((sibling) => (
-            <div
-              key={sibling.name}
-              className="group flex flex-col justify-between rounded-xl border border-border/80 bg-card p-6 shadow-xs transition-all hover:border-primary/40 hover:shadow-sm"
-            >
-              <div>
-                {/* Portrait container */}
-                <div className="relative aspect-4/5 w-full overflow-hidden rounded-lg border border-border/60 bg-[#f5ede4] dark:bg-muted/40">
-                  {sibling.image ? (
-                    <img
-                      src={sibling.image}
-                      alt={sibling.name}
-                      width={600}
-                      height={750}
-                      loading="lazy"
-                      className="h-full w-full object-cover object-top"
-                    />
-                  ) : (
-                    <div className="flex h-full w-full flex-col items-center justify-center p-6 text-center">
-                      <div className="flex h-20 w-20 items-center justify-center rounded-full bg-background/80 shadow-xs border border-border/60 text-primary font-display text-2xl font-bold tracking-tight">
-                        {sibling.initials}
-                      </div>
-                      <div className="mt-4 flex items-center gap-1.5 text-xs text-muted-foreground/80">
-                        <Camera className="h-3.5 w-3.5 text-primary/70" />
-                        <span>Add portrait photo</span>
-                      </div>
-                    </div>
-                  )}
-                </div>
-
-                <div className="mt-6">
-                  <div className="flex items-baseline justify-between gap-2">
-                    <h3 className="font-display text-2xl text-foreground font-semibold">
-                      {sibling.name}
-                    </h3>
+            <div key={sibling.name} className="flex flex-col">
+              {/* Portrait */}
+              <div className="relative aspect-3/4 w-full overflow-hidden rounded-2xl bg-secondary/40 border border-border/60">
+                {sibling.image ? (
+                  <img
+                    src={sibling.image}
+                    alt={sibling.name}
+                    width={600}
+                    height={800}
+                    className="h-full w-full object-cover object-top"
+                  />
+                ) : (
+                  <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-b from-secondary/20 to-secondary/60 p-6 text-center">
+                    <span className="font-display text-4xl font-light text-primary/70">
+                      {sibling.initials}
+                    </span>
+                    <span className="mt-2 text-xs font-medium text-muted-foreground/60 tracking-wider uppercase">
+                      {sibling.relation}
+                    </span>
                   </div>
-                  <p className="mt-1 text-sm font-semibold text-primary">
-                    {sibling.role}
-                  </p>
-
-                  <div className="mt-4">
-                    <p className="text-xs uppercase tracking-wider font-semibold text-muted-foreground">
-                      What they do
-                    </p>
-                    <p className="mt-1.5 text-sm leading-relaxed text-foreground/85">
-                      {sibling.whatTheyDo}
-                    </p>
-                  </div>
-                </div>
+                )}
               </div>
 
-              <div className="mt-6 border-t border-border/60 pt-4">
-                <p className="text-xs uppercase tracking-wider font-semibold text-muted-foreground">
-                  Their message
+              {/* Bio info */}
+              <div className="mt-5">
+                <h3 className="font-display text-2xl font-semibold text-foreground">
+                  {sibling.name}
+                </h3>
+                <p className="mt-0.5 text-sm font-semibold text-primary">
+                  {sibling.role}
                 </p>
-                <blockquote className="mt-1.5 font-display text-sm italic leading-relaxed text-foreground/90">
+
+                <p className="mt-3 text-sm leading-relaxed text-foreground/80">
+                  {sibling.whatTheyDo}
+                </p>
+
+                <blockquote className="mt-4 border-l-2 border-primary/40 pl-3 font-display text-sm italic leading-relaxed text-muted-foreground">
                   “{sibling.message}”
                 </blockquote>
               </div>
