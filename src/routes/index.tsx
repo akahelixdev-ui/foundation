@@ -3,7 +3,10 @@ import { Page } from "@/components/site";
 import classroom from "@/assets/classroom.jpg";
 import halima from "@/assets/halima.jpg";
 import supplies from "@/assets/supplies.jpg";
-import { ExternalLink, ArrowRight, Sparkles } from "lucide-react";
+import siblingMale from "@/assets/sibling-male.jpg";
+import siblingFemale1 from "@/assets/sibling-female-1.jpg";
+import siblingFemale2 from "@/assets/sibling-female-2.jpg";
+import { ExternalLink, ArrowRight, Sparkles, Quote, Heart } from "lucide-react";
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/ui/accordion";
 
 export const Route = createFileRoute("/")({
@@ -60,6 +63,45 @@ const faqs = [
   },
 ];
 
+const siblings = [
+  {
+    name: "Tashin Khan",
+    relation: "Brother",
+    gender: "Male",
+    role: "Co-Founder & Executive Director",
+    whatTheyDo:
+      "Leads strategic vision, institutional partnerships with AKAHELIX, program logistics, and transparent resource allocation across rural districts in Bangladesh.",
+    message:
+      "Our mother sacrificed everything so we could hold books and finish our degrees. When I look into the eyes of a child in a rural classroom, I see our past. No child should ever have their potential cut short just for the price of notebooks or an exam fee.",
+    image: siblingMale,
+    imageAlt: "Tashin Khan - Co-Founder & Executive Director",
+  },
+  {
+    name: "Tanzila Khan",
+    relation: "Sister",
+    gender: "Female",
+    role: "Co-Founder & Director of Field Outreach",
+    whatTheyDo:
+      "Conducts direct village visits, consults with teachers and headmasters to identify at-risk students, and personally oversees hand-to-hand distribution events.",
+    message:
+      "We don't manage this from behind a desk. We walk into the schools, speak directly with headmistresses and mothers, and hand the kits straight to the children. Watching a young girl's face light up with pride as she hugs her new bag is our greatest reward.",
+    image: siblingFemale1,
+    imageAlt: "Tanzila Khan - Co-Founder & Director of Field Outreach",
+  },
+  {
+    name: "Farhana Khan",
+    relation: "Sister",
+    gender: "Female",
+    role: "Co-Founder & Director of Student Welfare",
+    whatTheyDo:
+      "Oversees curriculum supply procurement, textbook sponsorships, examination fee subsidies, and continuous student retention tracking.",
+    message:
+      "Amma once sold her only pair of gold bangles so we wouldn't miss our final examination deadlines. Every fee we cover and every textbook we supply is a continuation of that quiet, unconditional love she showed us.",
+    image: siblingFemale2,
+    imageAlt: "Farhana Khan - Co-Founder & Director of Student Welfare",
+  },
+];
+
 function Index() {
   return (
     <Page>
@@ -113,13 +155,21 @@ function Index() {
             <p className="mt-6 max-w-lg text-ink-foreground/70">
               That's what Amma used to tell us. She sold her gold bangles once to pay an exam fee. This foundation is our way of keeping that promise going — for other people's children.
             </p>
-            <Link
-              to="/about"
-              hash="family"
-              className="mt-8 inline-block font-semibold text-primary underline-offset-4 hover:underline"
-            >
-              Meet the family →
-            </Link>
+            <div className="mt-8 flex flex-wrap items-center gap-6">
+              <a
+                href="#leadership"
+                className="font-semibold text-primary underline-offset-4 hover:underline"
+              >
+                Meet the siblings ↓
+              </a>
+              <Link
+                to="/about"
+                hash="family"
+                className="text-sm font-medium text-ink-foreground/80 underline-offset-4 hover:text-white hover:underline"
+              >
+                View pedigree & family story →
+              </Link>
+            </div>
           </div>
         </div>
       </section>
@@ -143,7 +193,82 @@ function Index() {
         </div>
       </section>
 
-      {/* 4. PRINCIPAL SPONSOR — INSTITUTIONAL & REFINED */}
+      {/* 4. FOUNDING LEADERSHIP — THE SIBLINGS */}
+      <section id="leadership" className="mx-auto max-w-6xl px-5 py-20 scroll-mt-20">
+        <div className="max-w-3xl">
+          <p className="eyebrow">Foundation leadership · The siblings</p>
+          <h2 className="mt-4 text-4xl md:text-5xl font-display">
+            Carrying our mother's promise forward.
+          </h2>
+          <p className="mt-4 text-lg text-muted-foreground leading-relaxed">
+            The Halim Hashi Foundation was created and is actively guided by the three siblings — one brother and two sisters — dedicated to ensuring that no child in Bangladesh has their schooling cut short for the price of textbooks, stationery, or examination fees.
+          </p>
+        </div>
+
+        <div className="mt-14 grid gap-8 md:grid-cols-3">
+          {siblings.map((sibling) => (
+            <div
+              key={sibling.name}
+              className="flex flex-col justify-between overflow-hidden rounded-2xl border border-border bg-card shadow-xs transition-all duration-300 hover:shadow-md hover:border-primary/40"
+            >
+              <div>
+                <div className="relative aspect-4/3 w-full overflow-hidden bg-muted">
+                  <img
+                    src={sibling.image}
+                    alt={sibling.imageAlt}
+                    width={600}
+                    height={600}
+                    loading="lazy"
+                    className="h-full w-full object-cover object-top transition-transform duration-500 hover:scale-105"
+                  />
+                  <div className="absolute top-4 left-4 flex flex-wrap gap-2">
+                    <span className="rounded-full bg-background/90 px-3 py-1 text-xs font-semibold text-foreground backdrop-blur-md shadow-xs border border-border/40">
+                      {sibling.relation}
+                    </span>
+                    <span className="rounded-full bg-primary/90 px-2.5 py-1 text-[11px] font-semibold text-primary-foreground backdrop-blur-md">
+                      {sibling.gender}
+                    </span>
+                  </div>
+                </div>
+
+                <div className="p-6 md:p-7">
+                  <h3 className="font-display text-2xl font-semibold text-foreground">
+                    {sibling.name}
+                  </h3>
+                  <p className="mt-1 text-sm font-semibold text-primary">
+                    {sibling.role}
+                  </p>
+
+                  <div className="mt-5 border-t border-border/60 pt-4">
+                    <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
+                      What they do
+                    </p>
+                    <p className="mt-1.5 text-sm leading-relaxed text-foreground/80">
+                      {sibling.whatTheyDo}
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="p-6 pt-0 md:p-7 md:pt-0">
+                <div className="rounded-xl border border-border/80 bg-secondary/40 p-4">
+                  <div className="flex items-center gap-2 text-primary">
+                    <Quote className="h-4 w-4" />
+                    <span className="text-xs font-bold uppercase tracking-wider">
+                      Personal Message
+                    </span>
+                  </div>
+                  <blockquote className="mt-2 text-sm italic leading-relaxed text-foreground/90">
+                    “{sibling.message}”
+                  </blockquote>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* 5. PRINCIPAL SPONSOR — INSTITUTIONAL & REFINED */}
       <section className="bg-ink text-ink-foreground py-20 border-y border-white/10">
         <div className="mx-auto max-w-6xl px-5">
           <div className="grid items-center gap-10 md:grid-cols-12">
