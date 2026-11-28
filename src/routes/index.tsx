@@ -105,13 +105,13 @@ function Index() {
   return (
     <Page>
       {/* 1. HERO SECTION */}
-      <section className="mx-auto grid max-w-6xl items-center gap-10 px-5 pb-16 pt-14 md:grid-cols-12 md:pt-20">
-        <div className="md:col-span-7">
+      <section className="mx-auto grid max-w-6xl items-center gap-10 px-5 pb-16 pt-14 lg:grid-cols-12 md:pt-20">
+        <div className="lg:col-span-5">
           <p className="eyebrow">Medical Genetics Institute · Bangladesh</p>
-          <h1 className="mt-5 text-4xl leading-[1.08] md:text-6xl font-display font-medium">
+          <h1 className="mt-5 text-4xl leading-[1.08] md:text-5xl lg:text-6xl font-display font-medium">
             Bringing medical genetics <em className="text-primary italic font-normal">home to Bangladesh.</em>
           </h1>
-          <p className="mt-6 max-w-xl text-lg text-muted-foreground leading-relaxed">
+          <p className="mt-6 text-base md:text-lg text-muted-foreground leading-relaxed">
             The Halim-Hashi Foundation (HHF) is building Bangladesh’s prime independent institute for medical genetics — holding research grants, establishing the national rare disease registry, and creating the diagnostic and training hub at Bangladesh Shishu Hospital and Institute.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
@@ -123,17 +123,17 @@ function Index() {
             </Link>
           </div>
         </div>
-        <div className="md:col-span-5">
-          <div className="overflow-hidden rounded-2xl border border-border shadow-md">
+        <div className="lg:col-span-7">
+          <div className="overflow-hidden rounded-2xl border border-border shadow-lg transition-all hover:shadow-xl">
             <img
               src={smaConference}
               alt="Dr. Abul Kalam Azad presenting at the Spinal Muscular Atrophy Scientific Conference in Dhaka"
               width={1024}
               height={575}
-              className="w-full object-cover"
+              className="w-full h-auto object-cover"
             />
           </div>
-          <p className="mt-2.5 text-xs text-muted-foreground leading-relaxed">
+          <p className="mt-3 text-xs md:text-sm text-muted-foreground leading-relaxed">
             Spinal Muscular Atrophy (SMA) Scientific Conference, Dhaka — advancing newborn screening, genetic diagnosis, and patient care with Cure SMA Bangladesh.
           </p>
         </div>
